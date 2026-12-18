@@ -84,7 +84,14 @@ Project i.e. rewards should just contain classes which are `RestController`, `Se
 5. Use **Object.isNull()** and **Object.nonNull()** for null checks.
 6. If any constants are required, create a `<project_name>Constants` interface in the following package: `com.sabre.avro.components.openapi.rest.v1_0.<project_name>`
 7. mention endpoints in `ComponentApiMap.json` file in `ro.avro\applications\components\mongo\src\main\resources\hep\defaults\`
-8. for validation use annotation as much possible(hibernate annotations)
+8. Validation Guidelines
+
+    - Use **Hibernate Validator annotations** (Bean Validation) wherever possible to handle input and request validations.
+    - Before any request reaches the service layer or business logic, ensure that all required validations are performed.
+    - Use built-in Hibernate validation annotations (e.g., `@NotNull`, `@NotBlank`, `@Size`, `@Email`, etc.) whenever applicable.
+    - If a validation requirement cannot be handled using standard annotations, implement **custom validation logic**.
+    - All custom validators must be placed in the respective project's `validator` folder/package to maintain proper code organization and consistency.
+    - Ensure that invalid requests are rejected before executing any service or business logic.
 
 
 # Services within Project
@@ -118,6 +125,7 @@ Project i.e. rewards should just contain classes which are `RestController`, `Se
         processUpdateRequest(mongoTaxCode);
     }
 ```
+3. Add production level logs to functionality for proper logging and whenver any request fileds are used in logs please wrap with Encode.forJava()
 
 # DAO within Project
 1. `<>Dao` will always extend `com.sabre.avro.components.mongo.dao.domain.DomainDao`. E.g. TaxCodeDao
@@ -237,6 +245,7 @@ ex:
     3. FilterQueryBuilder class
     4. executeAggregateQuery(search query method) in MongoDao
 - Discussion about Logging in codes
+- Max number of records/row for file upload inmfcr and tcr
 
 # To be clarified
 - upsert vs insert / update : Is single API for insert and updated applicable for Spring HATEOS based exposed MongoDB entities or is it applicable for normal API endpoints (which are not based on Spring HATEOS)
